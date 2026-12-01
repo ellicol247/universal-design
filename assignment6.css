@@ -23,65 +23,81 @@ h3 {
 }
 
 h1 {
-    font-size: 2.5em;
+    font-size: 2em;
+    margin: 0;
 }
 
 h2 {
     font-size: 1.5em;
+    margin-top: 0;
 }
 
 p {
     margin-bottom: 20px;
 }
 
-header,
-nav,
-main,
-aside,
-footer {
-    padding: 20px;
-    border: 1px solid #18283B;
-}
-
-header,
-footer {
-    text-align: center;
+header {
     background: #834901;
     color: #FFFFFF;
+    padding: 25px;
+    border-radius: 6px;
 }
 
 header h1 {
     color: #FFFFFF;
 }
 
+header p {
+    margin-bottom: 0;
+}
+
 nav {
     background: #9F97F2;
+    padding: 15px;
+    border-radius: 6px;
 }
 
 main {
     background: #20EED6;
+    padding: 25px;
+    border: 2px solid #18283B;
+    border-radius: 6px;
 }
 
 aside {
     background: #9F97F2;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+footer {
+    background: #834901;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 15px;
+    border-radius: 6px;
 }
 
 footer p {
     margin: 0;
 }
 
-/* Grid Layout */
+/* grid layout */
 
 .container {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
+    padding: 15px;
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
+    gap: 15px;
+    grid-template-columns: 1fr;
     grid-template-areas:
-        "header header header"
-        "nav nav nav"
-        "aside1 main aside2"
-        "footer footer footer";
+        "header"
+        "nav"
+        "main"
+        "equipment"
+        "flies"
+        "footer";
 }
 
 header {
@@ -97,36 +113,41 @@ main {
 }
 
 #equipment {
-    grid-area: aside1;
+    grid-area: equipment;
 }
 
 #flies {
-    grid-area: aside2;
+    grid-area: flies;
 }
 
 footer {
     grid-area: footer;
 }
 
-/* Navigation Flexbox */
+/* navigation flexbox */
 
 nav ul {
     display: flex;
-    flex-direction: row;
-    justify-content: space-around;
+    flex-direction: column;
+    gap: 10px;
     padding: 0;
     margin: 0;
 }
 
 nav ul li {
     list-style: none;
+    flex: 1;
 }
 
 nav ul li a {
     display: block;
+    background: #FFFFFF;
     color: #18283B;
-    padding: 10px;
+    padding: 12px;
+    min-height: 44px;
+    text-align: center;
     text-decoration: underline;
+    border-radius: 4px;
 }
 
 nav ul li a:hover {
@@ -137,9 +158,10 @@ nav ul li a:hover {
 nav ul li a:focus {
     background: #18283B;
     color: #FFFFFF;
+    outline: 2px solid #18283B;
+    outline-offset: 2px;
 }
 
-/* Screen Reader Only */
 
 .sr-only {
     border: 0;
@@ -153,53 +175,68 @@ nav ul li a:focus {
     width: 1px;
 }
 
-/* Tablet Layout */
+/* new tablet layout */
 
-@media screen and (min-width: 641px) and (max-width: 900px) {
+@media screen and (min-width: 720px) {
 
     .container {
-        grid-template-columns: 1fr 1fr;
+        padding: 25px;
+        gap: 20px;
+        grid-template-columns: 2fr 3fr;
         grid-template-areas:
             "header header"
             "nav nav"
-            "main main"
-            "aside1 aside2"
+            "equipment main"
+            "flies main"
             "footer footer";
     }
 
+    nav ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    main {
+        padding: 25px;
+    }
+
 }
 
-/* Mobile Layout */
+/* new desktop layout */
 
-@media screen and (max-width: 640px) {
+@media screen and (min-width: 1100px) {
 
     .container {
-        grid-template-columns: 1fr;
+        grid-template-columns: 3fr 2fr;
         grid-template-areas:
-            "header"
-            "nav"
-            "main"
-            "aside1"
-            "aside2"
-            "footer";
+            "header nav"
+            "main equipment"
+            "main flies"
+            "footer footer";
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
     }
 
     nav ul {
-        flex-direction: column;
-        text-align: center;
+        width: 100%;
     }
 
-    nav ul li a {
-        display: block;
-        padding: 15px;
-        margin: 5px 0;
-        border: 1px solid #18283B;
+    nav ul li {
+        flex-basis: 40%;
+    }
+
+    main {
+        padding: 35px;
     }
 
     h1 {
-        font-size: 2em;
+        font-size: 2.5em;
     }
 
 }
+
 
 
