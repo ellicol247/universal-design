@@ -14,9 +14,15 @@
 
   <header class="site-header">
     <div class="header-content">
-      <a class="site-name" href="final-project.html">Designed for Everyone.</a>
+
+      <h1 class="site-title">
+        <a class="site-name" href="final-project.html">
+          Designed for Everyone.
+        </a>
+      </h1>
 
       <nav aria-label="Main navigation">
+        <h2 class="sr-only">Main Navigation</h2>
         <ul>
           <li><a href="final-project.html">Home</a></li>
           <li><a href="what.html" aria-current="page">What</a></li>
@@ -24,15 +30,16 @@
           <li><a href="how.html">How</a></li>
         </ul>
       </nav>
+
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <section class="page-intro">
       <div class="page-intro-content">
         <p class="eyebrow">01 / The Basics</p>
-        <h1>What is Universal Design?</h1>
+        <h2>What is Universal Design?</h2>
         <p>
           People use websites in all kinds of different ways.
           Universal design takes those differences into account
@@ -45,19 +52,245 @@
 
       <section class="content-section">
         <h2>Understanding Universal Design</h2>
+
         <p>
-          This section will explain what universal design is
-          and introduce some of its main principles.
+          Universal design is the idea of designing products,
+          environments, and experiences so that as many people
+          as possible can use them. Rather than creating something
+          for a specific type of user and making adjustments later,
+          universal design considers different users from the start.
+        </p>
+
+        <p>
+          A common example outside of web design is a curb cut.
+          While it provides access for someone using a wheelchair,
+          it also makes life easier for someone pushing a stroller
+          or pulling a suitcase. The same idea can be applied
+          to websites.
+        </p>
+
+        <p>
+          One of the main things I've learned this semester is
+          that human ability is more of a spectrum. Our abilities
+          can change throughout our lives and even depending on
+          the situation we're in.
         </p>
       </section>
 
       <section class="content-section">
-        <h2>Accessibility on the Web</h2>
+        <h2>The Seven Principles of Universal Design</h2>
+
         <p>
-          We'll look at how people interact with websites
-          differently and what can make certain features
-          difficult to use.
+          The seven principles provide a starting point for
+          designing things that work for a wide range of people.
+          Here's how each principle can relate to web design.
         </p>
+
+        <ol class="principle-list">
+          <li>
+            <h3>Equitable Use</h3>
+            <p>
+              Give users access to the same information and
+              features regardless of their abilities.
+            </p>
+          </li>
+
+          <li>
+            <h3>Flexibility in Use</h3>
+            <p>
+              Allow people to interact with a website in
+              different ways, such as using a mouse,
+              keyboard, or touchscreen.
+            </p>
+          </li>
+
+          <li>
+            <h3>Simple and Intuitive Use</h3>
+            <p>
+              Make navigation easy to understand without
+              requiring users to figure out how everything works.
+            </p>
+          </li>
+
+          <li>
+            <h3>Perceptible Information</h3>
+            <p>
+              Present information in ways that different users
+              can understand. Captions and alternative text
+              are two examples of this.
+            </p>
+          </li>
+
+          <li>
+            <h3>Tolerance for Error</h3>
+            <p>
+              Help users avoid mistakes and make it easy
+              to correct them when they happen.
+            </p>
+          </li>
+
+          <li>
+            <h3>Low Physical Effort</h3>
+            <p>
+              Avoid unnecessary actions and make common
+              tasks easy to complete.
+            </p>
+          </li>
+
+          <li>
+            <h3>Size and Space for Approach and Use</h3>
+            <p>
+              Provide enough space between interactive
+              elements so that users can select them
+              comfortably and accurately.
+            </p>
+          </li>
+        </ol>
+
+        <p>
+          I learned this from 
+          <a href="https://universaldesign.ie/about-universal-design/the-7-principles">
+            the seven principles of universal design
+          </a>.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Not Everyone Uses the Web the Same Way</h2>
+
+        <p>
+          When I'm designing a website, it's easy to imagine
+          someone using it the same way I would. In reality,
+          people have different abilities and may rely on
+          completely different ways of interacting with a page.
+        </p>
+
+        <p>
+          The table below shows a few examples of barriers
+          that users might experience and ways designers
+          can help reduce them.
+        </p>
+
+        <div class="table-container">
+          <table>
+            <caption>Common web accessibility barriers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ability</th>
+                <th scope="col">Potential Barrier</th>
+                <th scope="col">Design Solution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Visual</th>
+                <td>Images without descriptions</td>
+                <td>Meaningful alternative text</td>
+              </tr>
+              <tr>
+                <th scope="row">Auditory</th>
+                <td>Videos without captions</td>
+                <td>Captions and transcripts</td>
+              </tr>
+              <tr>
+                <th scope="row">Physical</th>
+                <td>Navigation that requires a mouse</td>
+                <td>Keyboard-accessible navigation</td>
+              </tr>
+              <tr>
+                <th scope="row">Cognitive</th>
+                <td>Confusing instructions or layouts</td>
+                <td>Clear language and consistent navigation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          These are only a few examples. Two people with
+          similar disabilities might still have very different
+          needs when using a website.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Assistive Technology</h2>
+
+        <p>
+          Assistive technology helps people interact with
+          devices and access information that might otherwise
+          be difficult to reach.
+        </p>
+
+        <dl class="technology-list">
+          <dt>Screen Readers</dt>
+          <dd>
+            Read digital content aloud or present it through
+            a refreshable braille display. Proper HTML structure
+            helps users navigate between headings, links,
+            and other elements.
+          </dd>
+
+          <dt>Screen Magnifiers</dt>
+          <dd>
+            Enlarge content for users who have difficulty
+            seeing text or other parts of a website.
+          </dd>
+
+          <dt>Speech Recognition</dt>
+          <dd>
+            Allows users to control their devices and enter
+            information using their voice.
+          </dd>
+
+          <dt>Alternative Input Devices</dt>
+          <dd>
+            Provide other ways to interact with a computer
+            for people who may have difficulty using a
+            traditional mouse or keyboard.
+          </dd>
+        </dl>
+
+        <p>
+          While messing around with a screen reader on my laptop, I got
+          a better understanding of how important the structure
+          of a website is. Something that looks organized on
+          a screen might not make much sense when it's read aloud.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Accessibility and Responsive Design</h2>
+
+        <p>
+          Websites also need to work across different screen
+          sizes. A layout that works well on a desktop might
+          be difficult to navigate on a phone if the content
+          doesn't adjust to the smaller screen.
+        </p>
+
+        <p>
+          Responsive design allows a website to adapt to
+          different devices. Flexible layouts and readable text
+          help users access content without having to constantly
+          zoom in or scroll sideways.
+        </p>
+
+        <p>
+          A responsive website isn't automatically accessible,
+          though. Designers still need to consider things like
+          color contrast, keyboard navigation, and compatibility
+          with assistive technology.
+        </p>
+      </section>
+
+      <section class="next-page">
+        <h2>Why should designers care?</h2>
+        <p>
+          Understanding universal design is the first step.
+          Next, let's look at why these decisions actually matter.
+        </p>
+        <a class="hero-button" href="why.html">Explore Why</a>
       </section>
 
     </div>

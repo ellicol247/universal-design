@@ -14,9 +14,15 @@
 
   <header class="site-header">
     <div class="header-content">
-      <a class="site-name" href="final-project.html">Designed for Everyone.</a>
+
+      <h1 class="site-title">
+        <a class="site-name" href="final-project.html">
+          Designed for Everyone.
+        </a>
+      </h1>
 
       <nav aria-label="Main navigation">
+        <h2 class="sr-only">Main Navigation</h2>
         <ul>
           <li><a href="final-project.html">Home</a></li>
           <li><a href="what.html">What</a></li>
@@ -24,15 +30,16 @@
           <li><a href="how.html" aria-current="page">How</a></li>
         </ul>
       </nav>
+
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
 
     <section class="page-intro">
       <div class="page-intro-content">
         <p class="eyebrow">03 / Putting It Into Practice</p>
-        <h1>How Do We Make It Happen?</h1>
+        <h2>How Do We Make It Happen?</h2>
         <p>
           Making a website accessible doesn't always
           require complicated code. A lot of it comes
@@ -45,22 +52,459 @@
     <div class="page-content">
 
       <section class="content-section">
-        <h2>Writing Accessible Code</h2>
+        <h2>Start with Semantic HTML</h2>
+
         <p>
-          We'll go through some HTML and CSS techniques
-          that help make websites easier to use, including
-          semantic elements and responsive layouts.
+          One of the first accessibility practices we learned
+          this semester was semantic HTML. Semantic elements
+          describe the purpose of the content rather than
+          just how it should look.
+        </p>
+
+        <p>
+          Elements like <code>&lt;header&gt;</code>,
+          <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>,
+          and <code>&lt;footer&gt;</code> help give a website
+          a meaningful structure. Screen readers can use
+          these elements to help users navigate a page.
+        </p>
+
+        <h3>Example of Semantic Structure</h3>
+
+        <pre><code>&lt;header&gt;
+  &lt;h1&gt;Website Title&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+  &lt;a href="index.html"&gt;Home&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+  &lt;h2&gt;About the Website&lt;/h2&gt;
+  &lt;p&gt;Main page content.&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Contact information&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+        <p>
+          Headings are another important part of this.
+          Instead of choosing a heading based on its size,
+          use heading levels to organize the information
+          in a logical order. CSS can then be used to
+          change how the headings look.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Making Content Accessible</h2>
+
+        <h3>Images</h3>
+
+        <p>
+          Someone using a screen reader might not be able
+          to see an image on a website. Alternative text
+          gives them a description of the information
+          that the image provides.
+        </p>
+
+        <pre><code>&lt;img src="mountains.jpg"
+     alt="Snow-covered mountains at sunrise"&gt;</code></pre>
+
+        <p>
+          If an image is purely decorative and doesn't
+          provide any meaningful information, it can
+          have an empty alt attribute instead.
+        </p>
+
+        <h3>Links</h3>
+
+        <p>
+          Link text should give users an idea of where
+          they're going before they select it. A link
+          that says "Learn about screen readers" is more
+          useful than one that just says "Click here."
+        </p>
+
+        <h3>Tables</h3>
+
+        <p>
+          Tables should be used to organize data rather
+          than control the layout of a website. Captions
+          describe what the table contains, while header
+          cells help users understand how the data is organized.
+        </p>
+
+        <p>
+          The table on the <a href="what.html">What page</a>
+          of this website uses these techniques. It includes
+          both row and column headers.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Designing for Keyboard Navigation</h2>
+
+        <p>
+          Not everyone uses a mouse to navigate a website.
+          Interactive elements should also work with a
+          keyboard and have a visible focus indicator.
+        </p>
+
+        <p>
+          Try pressing the Tab key while using this website.
+          You should be able to move between links and
+          see which element currently has focus.
+        </p>
+
+        <h3>Skip Navigation</h3>
+
+        <p>
+          A skip navigation link allows users to move
+          directly to the main content without having
+          to tab through the entire navigation menu
+          every time they visit a new page.
+        </p>
+
+        <pre><code>&lt;a class="skip-link" href="#main"&gt;
+  Skip to main content
+&lt;/a&gt;
+
+&lt;main id="main" tabindex="-1"&gt;
+  &lt;!-- Main page content --&gt;
+&lt;/main&gt;</code></pre>
+
+        <p>
+          Every page on this website includes a skip
+          navigation link that becomes visible when
+          it receives keyboard focus.
+        </p>
+
+        <h3>Visible Focus</h3>
+
+        <pre><code>a:focus {
+  outline: 3px solid #B9532B;
+  outline-offset: 4px;
+}</code></pre>
+
+        <p>
+          Removing focus outlines without providing
+          an alternative can make it difficult for
+          keyboard users to know where they are on a page.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Creating Accessible Forms</h2>
+
+        <p>
+          Forms are used for all kinds of things on the web.
+          One of the most important parts of an accessible
+          form is making sure each input has a clear label.
+          The label's <code>for</code> attribute should
+          match the input's <code>id</code>.
+        </p>
+
+        <pre><code>&lt;label for="email"&gt;Email address&lt;/label&gt;
+
+&lt;input type="email" id="email"
+       name="email"&gt;</code></pre>
+
+        <p>
+          Related form controls can also be grouped using
+          a fieldset and legend. This helps users understand
+          the relationship between different options.
+        </p>
+
+        <section class="form-example">
+          <h3>Try an Accessible Form</h3>
+
+          <p>
+            This is a practice form. Try navigating through
+            the fields using only your keyboard. Use made-up
+            information since this form is just an example.
+          </p>
+
+          <form>
+
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name">
+
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email">
+
+            <fieldset>
+              <legend>Which topic interests you most?</legend>
+
+              <div class="form-option">
+                <input type="radio" id="topic-design"
+                       name="topic" value="design">
+                <label for="topic-design">
+                  Universal design
+                </label>
+              </div>
+
+              <div class="form-option">
+                <input type="radio" id="topic-technology"
+                       name="topic" value="technology">
+                <label for="topic-technology">
+                  Assistive technology
+                </label>
+              </div>
+
+              <div class="form-option">
+                <input type="radio" id="topic-coding"
+                       name="topic" value="coding">
+                <label for="topic-coding">
+                  Accessible coding
+                </label>
+              </div>
+
+            </fieldset>
+
+            <label for="feedback">Additional comments</label>
+            <textarea id="feedback" name="feedback"
+                      rows="4"></textarea>
+
+            <button type="reset">Clear Form</button>
+
+          </form>
+        </section>
+
+        <p>
+          Clear labels, enough space between inputs,
+          and visible focus indicators all help make
+          a form easier to use.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Choosing Readable Fonts and Colors</h2>
+
+        <p>
+          Typography and color have a big effect on how
+          easily someone can read a website. Text should
+          have enough contrast against its background,
+          and the font should be readable at different sizes.
+        </p>
+
+        <div class="contrast-grid">
+
+          <section class="contrast-example">
+            <div class="contrast-good">
+              Sample Text
+            </div>
+            <h3>Dark Text on a Light Background</h3>
+            <p>
+              The navy text and cream background used
+              throughout this website provide strong
+              contrast while still fitting the overall design.
+            </p>
+          </section>
+
+          <section class="contrast-example">
+            <div class="contrast-black">
+              Sample Text
+            </div>
+            <h3>Black Text on a White Background</h3>
+            <p>
+              Black text on white is another example of
+              strong contrast. Replacing the black text
+              with a light gray would make it much harder
+              for some users to read.
+            </p>
+          </section>
+
+        </div>
+
+        <p>
+          The Web Content Accessibility Guidelines
+          (<abbr title="Web Content Accessibility Guidelines">WCAG</abbr>)
+          require a minimum contrast ratio of 4.5:1
+          for normal text and 3:1 for large text at
+          the AA level.
+        </p>
+
+        <p>
+          Color also shouldn't be the only way information
+          is communicated. For example, an error message
+          should explain what went wrong rather than
+          just turning a form field red.
+        </p>
+
+        <p>
+          You can check your own color combinations using
+          the <a href="https://webaim.org/resources/contrastchecker/">
+          WebAIM Contrast Checker</a>.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Designing for Different Screen Sizes</h2>
+
+        <p>
+          A mobile-first approach starts with designing
+          for smaller screens and then adjusting the
+          layout as more space becomes available.
+          This helps prevent content from becoming
+          cramped or extending beyond the screen.
+        </p>
+
+        <h3>CSS Grid and Flexbox</h3>
+
+        <p>
+          CSS Grid is useful for arranging content into
+          rows and columns. Flexbox works well for
+          organizing elements in a row or a column,
+          such as the links in a navigation menu.
+        </p>
+
+        <pre><code>.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media screen and (min-width: 700px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}</code></pre>
+
+        <p>
+          This is the same approach I used for the three
+          cards on the homepage. On a smaller screen
+          they stack vertically. Once there is enough
+          space, they appear next to each other.
+        </p>
+
+        <p>
+          Try resizing your browser window to see how
+          the layout of this website changes.
         </p>
       </section>
 
       <section class="content-section">
         <h2>Testing Your Website</h2>
+
         <p>
-          Even when a website looks fine, there can still
-          be accessibility problems. This section will
-          cover tools like WAVE, HTML validators, and
-          screen readers that help find those issues.
+          Even if a website looks good and seems to work,
+          there can still be accessibility problems.
+          Throughout this semester we've used several
+          different tools to check our websites.
         </p>
+
+        <div class="testing-list">
+
+          <section class="testing-item">
+            <h3>WAVE Accessibility Evaluation Tool</h3>
+            <p>
+              WAVE identifies potential accessibility
+              issues such as missing alternative text,
+              contrast problems, and missing form labels.
+            </p>
+            <a href="https://wave.webaim.org/">
+              Test a website with WAVE
+            </a>
+          </section>
+
+          <section class="testing-item">
+            <h3>HTML Validator</h3>
+            <p>
+              An HTML validator checks for errors in
+              your markup. Fixing these errors helps
+              browsers interpret the code as intended.
+            </p>
+            <a href="https://validator.w3.org/">
+              Validate your HTML
+            </a>
+          </section>
+
+          <section class="testing-item">
+            <h3>HTML Outliner</h3>
+            <p>
+              The HTML Outliner helps visualize the structure
+              of a webpage. It can be useful for reviewing
+              headings and how different sections of content
+              are organized.
+            </p>
+          </section>
+
+          <section class="testing-item">
+            <h3>Keyboard Testing</h3>
+            <p>
+              Put your mouse aside and try navigating
+              the website using Tab, Shift + Tab,
+              Enter, and the arrow keys. Check that
+              you can reach and use interactive elements.
+            </p>
+          </section>
+
+          <section class="testing-item">
+            <h3>Screen Reader Testing</h3>
+            <p>
+              Using a screen reader can help you understand
+              how your website is presented without relying
+              on its visual layout. Check whether headings,
+              links, and form labels make sense when read aloud.
+            </p>
+          </section>
+
+          <section class="testing-item">
+            <h3>Mobile Testing</h3>
+            <p>
+              Open the website on a phone or resize
+              your browser window. Make sure the text
+              remains readable and the content fits
+              comfortably on the screen.
+            </p>
+          </section>
+
+        </div>
+
+        <p>
+          Automated testing is a good starting point,
+          but passing an automated test doesn't guarantee
+          that a website is completely accessible.
+          Manual testing and feedback from actual users
+          are important too.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Before Publishing Your Website</h2>
+
+        <p>
+          Here are some things to check before
+          considering a website finished.
+        </p>
+
+        <ul class="benefit-list">
+          <li>Headings follow a logical order.</li>
+          <li>Images have appropriate alternative text.</li>
+          <li>Links describe where they lead.</li>
+          <li>Interactive elements work with a keyboard.</li>
+          <li>Keyboard focus is clearly visible.</li>
+          <li>Form inputs have clear labels.</li>
+          <li>Text has sufficient color contrast.</li>
+          <li>Content adjusts to different screen sizes.</li>
+          <li>HTML and accessibility tests have been reviewed.</li>
+        </ul>
+      </section>
+
+      <section class="next-page">
+        <h2>Keep Accessibility in Mind</h2>
+        <p>
+          There isn't one single change that makes a website
+          accessible. It's something we need to consider
+          throughout the entire design process. As I continue
+          designing websites, I want these practices to
+          become a normal part of how I work.
+        </p>
+        <a class="hero-button" href="final-project.html">
+          Back to Home
+        </a>
       </section>
 
     </div>
