@@ -4,73 +4,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colson Elliott - Universal Design Portal</title>
+    <title>Colson Elliott | Universal Design Portal</title>
     <link rel="stylesheet" href="portal.css">
 </head>
 
 <body>
 
-<a class="skip-link" href="#main">Skip to main content</a>
-
-<div class="container">
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <header>
-        <h1>Colson Elliott</h1>
-        <p>Universal Design - Class Portal</p>
+        <div class="top-bar">
+            <p>CE / Design Portfolio</p>
+            <p>CU Boulder / Fall 2026</p>
+        </div>
+
+        <div class="intro">
+            <p class="small-title">Creative Technology and Design</p>
+            <h1>Colson<br>Elliott.</h1>
+            <p class="subtitle">Universal Design Accessible Class Portal</p>
+            <a href="#projects" class="intro-link">Explore my projects &darr;</a>
+        </div>
     </header>
 
-    <nav>
-        <h2 class="sr-only">Assignment Navigation</h2>
-        <ul>
-            <li><a href="assignment4.html">Lab 2 - Semantic HTML5 Part 1</a></li>
-            <li><a href="assignment4b.html">Lab 2 - Semantic HTML5 Part 2</a></li>
-            <li><a href="Assignment5.html">Lab 3 - Tables, Forms, Tabbed Browsing, and Screen Reading</a></li>
-            <li><a href="assignment6.html">Lab 4 - Accessible CSS Layout</a></li>
-            <li><a href="final-project.html">Final Project - Designed for Everyone</a></li>
+    <main id="main" tabindex="-1">
 
-        </ul>
-    </nav>
+        <section class="about">
+            <div class="about-text">
+                <p class="section-number">01 / Introduction</p>
+                <h2>A little about me.</h2>
 
-    <main id="main">
-        <h2>About Me</h2>
+                <p>
+                    I'm Colson, and I'm a Creative Technology and Design
+                    student at CU Boulder with a minor in Business.
+                    I'm originally from Sammamish, Washington, a suburb
+                    of Seattle. I enjoy being creative and learning
+                    how to design and build new things. I've also worked
+                    with Catalyze CU, a startup accelerator program
+                    at CU Boulder.
+                </p>
 
-        <p>
-            I'm Colson, and I'm a Creative Technology and Design student
-            at CU Boulder with a minor in Business. I am originally
-            from Sammamish, Washington, a suburb of Seattle.
-            I love golfing, fishing, and pretty much anything outdoors.
-            A fun fact about me is that I'm an identical twin.
-            I enjoy being creative and learning how to design new things.
-            I've also worked with Catalyze CU at CU Boulder, a startup accelerator program.
-        </p>
+                <p>
+                    Outside of school, I love golfing, fly fishing,
+                    and pretty much anything outdoors. A fun fact
+                    about me is that I'm an identical twin. I enjoy
+                    finding ways to combine my personal interests
+                    with the things I create.
+                </p>
 
-        <h2>My Coding Projects</h2>
+                <ul class="interests">
+                    <li>Design</li>
+                    <li>Golf</li>
+                    <li>Fly Fishing</li>
+                    <li>Outdoors</li>
+                </ul>
+            </div>
 
-        <p>
-            This semester I've been learning how to build websites
-            using HTML and CSS. The links above show some of the
-            assignments I've completed in Universal Design.
-            I've learned about semantic HTML, accessible forms,
-            screen readers, and responsive layouts.
-        </p>
+            <figure>
+                <img src="colson123.JPEG"
+                     alt="Colson sitting at a table holding an orange cat">
+                <figcaption>Me and a very cooperative cat in Amsterdam.</figcaption>
+            </figure>
+        </section>
+
+        <nav id="projects" aria-labelledby="projects-heading">
+
+            <p class="section-number">02 / Coursework</p>
+            <h2 id="projects-heading">My coding projects.</h2>
+
+            <p class="project-intro">
+                A collection of the websites I've created throughout
+                this semester. Each project builds on what I've learned
+                about accessible web design using HTML and CSS.
+            </p>
+
+            <ul class="project-grid">
+
+                <li class="project">
+                    <p class="project-number">Lab 02 / Part 1</p>
+
+                    <h3>
+                        <a href="assignment4.html">
+                            Coding &amp; Posting a Web Page
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </h3>
+
+                    <p>
+                        The basics of building a webpage using
+                        semantic HTML.
+                    </p>
+                </li>
+
+                <li class="project">
+                    <p class="project-number">Lab 02 / Part 2</p>
+
+                    <h3>
+                        <a href="assignment4b.html">
+                            Semantic HTML5
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </h3>
+
+                    <p>
+                        Using more specific HTML elements to
+                        give content a meaningful structure.
+                    </p>
+                </li>
+
+                <li class="project">
+                    <p class="project-number">Lab 03</p>
+
+                    <h3>
+                        <a href="Assignment5.html">
+                            Tables, Forms &amp; Navigation
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </h3>
+
+                    <p>
+                        Accessible tables and forms, tabbed browsing,
+                        and screen reader testing.
+                    </p>
+                </li>
+
+                <li class="project">
+                    <p class="project-number">Lab 04</p>
+
+                    <h3>
+                        <a href="assignment6.html">
+                            Accessible CSS Layout
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </h3>
+
+                    <p>
+                        Exploring responsive layouts using
+                        CSS Grid, Flexbox, and media queries.
+                    </p>
+                </li>
+
+                <li class="project final-project">
+                    <p class="project-number">Final Project / Universal Design</p>
+
+                    <h3>
+                        <a href="final-project.html">
+                            Designed for Everyone.
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </h3>
+
+                    <p>
+                        My website exploring what universal design is,
+                        why it matters, and how designers can create
+                        more accessible experiences.
+                    </p>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <section class="reflection">
+            <p class="section-number">03 / Takeaways</p>
+            <h2>More than just making things look good.</h2>
+
+            <p>
+                Before taking this class, I spent more time thinking
+                about how a website looked than how someone might
+                actually use it. This semester has made me more aware
+                of how important accessibility is. It's something
+                I want to continue considering in my future projects
+                as a designer.
+            </p>
+        </section>
+
     </main>
 
-    <aside>
-        <h2>My Photo</h2>
-
-        <img src="colson123.JPEG"
-             alt="Colson sitting at a table holding an orange cat">
-    </aside>
-
     <footer>
-        <h2>Contact</h2>
-        <p>
-            You can contact me through my CU Boulder email:
-            <a href="mailto:Coel9029@colorado.edu">Coel9029@colorado.edu</a>
+        <div class="footer-content">
+            <div>
+                <h2>Let's connect.</h2>
+                <p>Creative Technology and Design / CU Boulder</p>
+            </div>
+
+            <address>
+                <a href="mailto:Coel9029@colorado.edu">
+                    Coel9029@colorado.edu
+                </a>
+            </address>
+        </div>
+
+        <p class="footer-bottom">
+            Colson Elliott / Universal Design / 2026
         </p>
     </footer>
-
-</div>
 
 </body>
 </html>
